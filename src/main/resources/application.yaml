@@ -1,0 +1,40 @@
+server:
+  port: 8080
+
+
+spring:
+  application:
+    name: etlpoc
+  datasource:
+    url: jdbc:h2:mem:etldb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+    driverClassName: org.h2.Driver
+    username: sa
+    password:
+  h2:
+    console:
+      enabled: true
+  batch:
+    initialize-schema: always
+#    jdbc:
+#      isolation-level-for-create: READ_COMMITTED
+#    job:
+#      names: importCompanyJob
+#      chunk-size: 100
+#      skip-limit: 10
+#      retry-limit: 1
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+app:
+  csv:
+    path: input10M.csv
+    expectedHeader: "name,country,assets,date,valuation"
+    grid-size: 4
+
+logging:
+  level:
+    root: INFO
+    org.hibernate.SQL: INFO
+    org.hibernate.type.descriptor.sql.BasicBinder: INFO
+    org.springframework.batch: INFO
+

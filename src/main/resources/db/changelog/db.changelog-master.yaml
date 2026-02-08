@@ -1,0 +1,5 @@
+databaseChangeLog:
+  # Spring Batch schema will be auto-created for embedded DBs (H2) by Spring Boot
+  - include:
+      file: db/changelog/changeset-initial-schema.yaml
+
